@@ -46,8 +46,8 @@ struct RootTabView: View {
             Tab("Focus", systemImage: "timer") {
                 NavigationStack { FocusScreen() }
             }
-            Tab("Today", systemImage: "chart.bar.doc.horizontal") {
-                NavigationStack { EmptyView() } // Day Ring arrives in Phase 3
+            Tab("Today", systemImage: "flame") {
+                NavigationStack { StreaksScreen() }
             }
         }
     }
