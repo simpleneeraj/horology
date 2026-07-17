@@ -82,6 +82,10 @@ final class FocusStore {
         // Anything that changed the session probably changed what the
         // widgets should show.
         WidgetBridge.refresh(modelContext: modelContext, focus: self)
+        #if os(iOS)
+        // Mirror the session into the Dynamic Island / Lock Screen.
+        LiveActivityManager.sync(with: engine.snapshot(at: .now))
+        #endif
     }
 
     // MARK: Crash/quit recovery

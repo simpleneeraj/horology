@@ -9,5 +9,6 @@ struct HorologyWidgetsBundle: WidgetBundle {
         StreakWidget()
         FocusWidget()
         WorldClockWidget()
+        FocusLiveActivity()
     }
 }
