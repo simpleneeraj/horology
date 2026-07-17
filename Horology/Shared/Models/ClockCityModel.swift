@@ -25,9 +25,24 @@ final class ClockCityModel {
     /// When the clock was added — handy for "recently added" sorting later.
     var createdAt: Date = Date.now
 
-    init(cityID: Int32, sortOrder: Int, customLabel: String? = nil) {
+    /// Denormalized copies of the city's name and zone, written when the
+    /// clock is added. WHY: the Mac menu bar shows pinned clocks but must
+    /// stay under a 50 MB budget — these two strings let it render without
+    /// ever loading the 15k-city database.
+    var cachedName: String = ""
+    var cachedTimeZoneID: String = ""
+
+    init(
+        cityID: Int32,
+        sortOrder: Int,
+        customLabel: String? = nil,
+        cachedName: String = "",
+        cachedTimeZoneID: String = ""
+    ) {
         self.cityID = cityID
         self.sortOrder = sortOrder
         self.customLabel = customLabel
+        self.cachedName = cachedName
+        self.cachedTimeZoneID = cachedTimeZoneID
     }
 }

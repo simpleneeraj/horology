@@ -93,9 +93,16 @@ struct AddCityView: View {
     }
 
     private func add(_ city: City) {
-        // Appending at the end: new clocks go below existing ones.
+        // Appending at the end: new clocks go below existing ones. The name
+        // and zone are cached on the row so the menu bar can show pinned
+        // clocks without loading this database.
         let nextOrder = (savedClocks.last?.sortOrder ?? -1) + 1
-        modelContext.insert(ClockCityModel(cityID: city.id, sortOrder: nextOrder))
+        modelContext.insert(ClockCityModel(
+            cityID: city.id,
+            sortOrder: nextOrder,
+            cachedName: city.name,
+            cachedTimeZoneID: city.timeZoneID
+        ))
         dismiss()
     }
 }
