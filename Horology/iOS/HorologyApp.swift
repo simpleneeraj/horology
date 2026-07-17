@@ -44,6 +44,7 @@ struct RootTabView: View {
 
     var body: some View {
         themedTabs
+            .onboardingGate()
             .hTheme(theme)
             .preferredColorScheme(theme == .midnight ? .dark : nil)
     }
