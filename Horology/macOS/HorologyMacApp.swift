@@ -24,10 +24,8 @@ struct HorologyMacApp: App {
 
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                WorldClockScreen()
-            }
-            .onboardingGate()
+            MacRootView()
+                .onboardingGate()
             .environment(pro)
             .environment(focus)
             .hTheme(HTheme(rawValue: appTheme) ?? .system)
