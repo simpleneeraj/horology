@@ -7,13 +7,19 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		DD4872C33009B449001C5132 /* clock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = clock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
+		DD4872C33009B449001C5132 /* Horology.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Horology.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		DD4872C53009B449001C5132 /* clock */ = {
+		CAFE00000000000000000002 /* macOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = clock;
+			path = Horology/macOS;
+			sourceTree = "<group>";
+		};
+		DD4872C53009B449001C5132 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Horology/Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,7 +38,9 @@
 		DD4872BA3009B449001C5132 = {
 			isa = PBXGroup;
 			children = (
-				DD4872C53009B449001C5132 /* clock */,
+				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000002 /* macOS */,
+				CAFE00000000000000000001 /* Shared.xcconfig */,
 				DD4872C43009B449001C5132 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +48,7 @@
 		DD4872C43009B449001C5132 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DD4872C33009B449001C5132 /* clock.app */,
+				DD4872C33009B449001C5132 /* Horology.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +56,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		DD4872C23009B449001C5132 /* clock */ = {
+		DD4872C23009B449001C5132 /* Horology-macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = DD4872CE3009B44A001C5132 /* Build configuration list for PBXNativeTarget "clock" */;
+			buildConfigurationList = DD4872CE3009B44A001C5132 /* Build configuration list for PBXNativeTarget "Horology-macOS" */;
 			buildPhases = (
 				DD4872BF3009B449001C5132 /* Sources */,
 				DD4872C03009B449001C5132 /* Frameworks */,
@@ -61,13 +69,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				DD4872C53009B449001C5132 /* clock */,
+				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000002 /* macOS */,
 			);
-			name = clock;
+			name = "Horology-macOS";
 			packageProductDependencies = (
 			);
-			productName = clock;
-			productReference = DD4872C33009B449001C5132 /* clock.app */;
+			productName = Horology;
+			productReference = DD4872C33009B449001C5132 /* Horology.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +94,7 @@
 					};
 				};
 			};
-			buildConfigurationList = DD4872BE3009B449001C5132 /* Build configuration list for PBXProject "clock" */;
+			buildConfigurationList = DD4872BE3009B449001C5132 /* Build configuration list for PBXProject "Horology" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +108,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				DD4872C23009B449001C5132 /* clock */,
+				DD4872C23009B449001C5132 /* Horology-macOS */,
 			);
 		};
 /* End PBXProject section */
@@ -178,7 +187,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -235,7 +244,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -245,9 +254,11 @@
 		};
 		DD4872CF3009B44A001C5132 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/Horology-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -255,29 +266,34 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Horology shows your next meeting and its join link in the menu bar. Your calendar never leaves this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = simple.clock;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology;
+				PRODUCT_NAME = Horology;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
 		DD4872D03009B44A001C5132 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/Horology-macOS.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -285,28 +301,31 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Horology shows your next meeting and its join link in the menu bar. Your calendar never leaves this Mac.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = simple.clock;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology;
+				PRODUCT_NAME = Horology;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		DD4872BE3009B449001C5132 /* Build configuration list for PBXProject "clock" */ = {
+		DD4872BE3009B449001C5132 /* Build configuration list for PBXProject "Horology" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DD4872CC3009B44A001C5132 /* Debug */,
@@ -315,7 +334,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		DD4872CE3009B44A001C5132 /* Build configuration list for PBXNativeTarget "clock" */ = {
+		DD4872CE3009B44A001C5132 /* Build configuration list for PBXNativeTarget "Horology-macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DD4872CF3009B44A001C5132 /* Debug */,

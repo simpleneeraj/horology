@@ -1,0 +1,7 @@
+// Shared build settings for every Horology target.
+//
+// The include below is OPTIONAL (note the '?'). Local.xcconfig is gitignored
+// and holds machine-specific settings — most importantly DEVELOPMENT_TEAM,
+// your personal Apple signing team ID. The project builds fine without it,
+// so a fresh clone never fails because of someone else's signing setup.
+#include? "Local.xcconfig"
