@@ -11,10 +11,41 @@
 		CAFE00000000000000000016 /* TimeKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000012 /* TimeKit */; };
 		CAFE00000000000000000017 /* FocusKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000013 /* FocusKit */; };
 		CAFE00000000000000000018 /* StreakKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000014 /* StreakKit */; };
+		CAFE00000000000000000033 /* HorologyWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CAFE00000000000000000021 /* HorologyWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CAFE0000000000000000003A /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000036 /* DesignSystem */; };
+		CAFE0000000000000000003B /* TimeKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000037 /* TimeKit */; };
+		CAFE0000000000000000003C /* FocusKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000038 /* FocusKit */; };
+		CAFE0000000000000000003D /* StreakKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000039 /* StreakKit */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CAFE00000000000000000035 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DD4872BB3009B449001C5132 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAFE0000000000000000002C;
+			remoteInfo = HorologyWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CAFE00000000000000000028 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CAFE00000000000000000033 /* HorologyWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		CAFE00000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
+		CAFE00000000000000000020 /* Horology.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Horology.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAFE00000000000000000021 /* HorologyWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HorologyWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		DD4872C33009B449001C5132 /* Horology.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Horology.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -22,6 +53,16 @@
 		CAFE00000000000000000002 /* macOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Horology/macOS;
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000022 /* iOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Horology/iOS;
+			sourceTree = "<group>";
+		};
+		CAFE00000000000000000023 /* HorologyWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = HorologyWidgets;
 			sourceTree = "<group>";
 		};
 		DD4872C53009B449001C5132 /* Shared */ = {
@@ -32,6 +73,24 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		CAFE00000000000000000026 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFE0000000000000000003A /* DesignSystem in Frameworks */,
+				CAFE0000000000000000003B /* TimeKit in Frameworks */,
+				CAFE0000000000000000003C /* FocusKit in Frameworks */,
+				CAFE0000000000000000003D /* StreakKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE0000000000000000002E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DD4872C03009B449001C5132 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -50,7 +109,9 @@
 			isa = PBXGroup;
 			children = (
 				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000022 /* iOS */,
 				CAFE00000000000000000002 /* macOS */,
+				CAFE00000000000000000023 /* HorologyWidgets */,
 				CAFE00000000000000000001 /* Shared.xcconfig */,
 				DD4872C43009B449001C5132 /* Products */,
 			);
@@ -60,6 +121,8 @@
 			isa = PBXGroup;
 			children = (
 				DD4872C33009B449001C5132 /* Horology.app */,
+				CAFE00000000000000000020 /* Horology.app */,
+				CAFE00000000000000000021 /* HorologyWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -67,6 +130,57 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		CAFE00000000000000000024 /* Horology-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00000000000000000029 /* Build configuration list for PBXNativeTarget "Horology-iOS" */;
+			buildPhases = (
+				CAFE00000000000000000025 /* Sources */,
+				CAFE00000000000000000026 /* Frameworks */,
+				CAFE00000000000000000027 /* Resources */,
+				CAFE00000000000000000028 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CAFE00000000000000000034 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000022 /* iOS */,
+			);
+			name = "Horology-iOS";
+			packageProductDependencies = (
+				CAFE00000000000000000036 /* DesignSystem */,
+				CAFE00000000000000000037 /* TimeKit */,
+				CAFE00000000000000000038 /* FocusKit */,
+				CAFE00000000000000000039 /* StreakKit */,
+			);
+			productName = Horology;
+			productReference = CAFE00000000000000000020 /* Horology.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CAFE0000000000000000002C /* HorologyWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFE00000000000000000030 /* Build configuration list for PBXNativeTarget "HorologyWidgets" */;
+			buildPhases = (
+				CAFE0000000000000000002D /* Sources */,
+				CAFE0000000000000000002E /* Frameworks */,
+				CAFE0000000000000000002F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CAFE00000000000000000023 /* HorologyWidgets */,
+			);
+			name = HorologyWidgets;
+			packageProductDependencies = (
+			);
+			productName = HorologyWidgets;
+			productReference = CAFE00000000000000000021 /* HorologyWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		DD4872C23009B449001C5132 /* Horology-macOS */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = DD4872CE3009B44A001C5132 /* Build configuration list for PBXNativeTarget "Horology-macOS" */;
@@ -104,6 +218,12 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					CAFE00000000000000000024 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					CAFE0000000000000000002C = {
+						CreatedOnToolsVersion = 26.6;
+					};
 					DD4872C23009B449001C5132 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -126,12 +246,28 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				CAFE00000000000000000024 /* Horology-iOS */,
 				DD4872C23009B449001C5132 /* Horology-macOS */,
+				CAFE0000000000000000002C /* HorologyWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		CAFE00000000000000000027 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE0000000000000000002F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DD4872C13009B449001C5132 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -142,6 +278,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		CAFE00000000000000000025 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFE0000000000000000002D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DD4872BF3009B449001C5132 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -270,6 +420,150 @@
 			};
 			name = Release;
 		};
+		CAFE0000000000000000002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/Horology-iOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology;
+				PRODUCT_NAME = Horology;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CAFE0000000000000000002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/Horology-iOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology;
+				PRODUCT_NAME = Horology;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CAFE00000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/HorologyWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HorologyWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology.widgets;
+				PRODUCT_NAME = HorologyWidgets;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CAFE00000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/HorologyWidgets.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/HorologyWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Horology;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neeraj.horology.widgets;
+				PRODUCT_NAME = HorologyWidgets;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		DD4872CF3009B44A001C5132 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = CAFE00000000000000000001 /* Shared.xcconfig */;
@@ -343,6 +637,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		CAFE00000000000000000029 /* Build configuration list for PBXNativeTarget "Horology-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE0000000000000000002A /* Debug */,
+				CAFE0000000000000000002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFE00000000000000000030 /* Build configuration list for PBXNativeTarget "HorologyWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFE00000000000000000031 /* Debug */,
+				CAFE00000000000000000032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		DD4872BE3009B449001C5132 /* Build configuration list for PBXProject "Horology" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -362,6 +674,14 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin PBXTargetDependency section */
+		CAFE00000000000000000034 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAFE0000000000000000002C /* HorologyWidgets */;
+			targetProxy = CAFE00000000000000000035 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCLocalSwiftPackageReference section */
 		CAFE00000000000000000010 /* XCLocalSwiftPackageReference "Core" */ = {
@@ -384,6 +704,22 @@
 			productName = FocusKit;
 		};
 		CAFE00000000000000000014 /* StreakKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreakKit;
+		};
+		CAFE00000000000000000036 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		CAFE00000000000000000037 /* TimeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TimeKit;
+		};
+		CAFE00000000000000000038 /* FocusKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FocusKit;
+		};
+		CAFE00000000000000000039 /* StreakKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = StreakKit;
 		};

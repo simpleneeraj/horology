@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- A shared container so the iPhone app and its widgets can exchange
+	     small bits of data (current streak, pinned clocks, running session).
+	     Note: the time-sensitive notification entitlement is intentionally
+	     absent until a paid Apple Developer team is configured — the app
+	     requests .timeSensitive in code and degrades gracefully without it. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.neeraj.horology</string>
+	</array>
+</dict>
+</plist>

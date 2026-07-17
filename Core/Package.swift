@@ -32,7 +32,9 @@ let package = Package(
     ],
     targets: [
         // The design system: semantic colors, spacing, reusable components.
-        .target(name: "DesignSystem"),
+        // The Resources folder holds Colors.xcassets — the semantic color
+        // definitions with light/dark/Midnight variants.
+        .target(name: "DesignSystem", resources: [.process("Resources")]),
 
         // Time-zone math, the offline city database, day/night calculation.
         .target(name: "TimeKit"),

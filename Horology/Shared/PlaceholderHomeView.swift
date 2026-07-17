@@ -11,19 +11,9 @@ import StreakKit
 /// both platforms. (It will be replaced by the real design-system screens.)
 struct PlaceholderHomeView: View {
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "clock")
-                .imageScale(.large)
-            Text("Horology")
-                .font(.largeTitle.weight(.semibold))
-            Text("Your whole day, one clock.")
-                .foregroundStyle(.secondary)
-            // Proves the Core package modules are linked; removed in CP4.
-            Text("Core v\(DesignSystem.version).\(TimeKit.version)\(FocusKit.version)\(StreakKit.version)")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-        }
-        .padding()
+        // For now the "home screen" is the design-system gallery, which
+        // doubles as the Checkpoint 4 demo. Real tabs replace this soon.
+        DesignGalleryView()
     }
 }
 
