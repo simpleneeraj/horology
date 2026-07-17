@@ -16,6 +16,8 @@ import PackageDescription
 
 let package = Package(
     name: "Core",
+    // Needed because targets ship localized resources (String Catalogs).
+    defaultLocalization: "en",
     // The oldest OS versions the package supports. These match the app targets.
     platforms: [
         .iOS(.v26),
@@ -37,7 +39,8 @@ let package = Package(
         .target(name: "DesignSystem", resources: [.process("Resources")]),
 
         // Time-zone math, the offline city database, day/night calculation.
-        .target(name: "TimeKit"),
+        // Resources: the city database (checkpoint 6) and localized strings.
+        .target(name: "TimeKit", resources: [.process("Resources")]),
 
         // Focus sessions, countdown timers, stopwatch — the timing engines.
         .target(name: "FocusKit"),
