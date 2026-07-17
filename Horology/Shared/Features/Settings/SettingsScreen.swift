@@ -4,15 +4,30 @@ import DesignSystem
 /// Settings: hourly chime, appearance, and the About credits.
 struct SettingsScreen: View {
     @Environment(\.hPalette) private var palette
+    @Environment(ProStore.self) private var pro
 
     // Chime preferences (AppStorage = tiny prefs that widgets don't need).
     @AppStorage("chimeEnabled") private var chimeEnabled = false
     @AppStorage("chimeHalfHourly") private var chimeHalfHourly = false
     @AppStorage("chimeQuietStart") private var quietStart = 22
     @AppStorage("chimeQuietEnd") private var quietEnd = 8
+    /// "system" or "midnight" — read by the app roots to apply `.hTheme`.
+    @AppStorage("appTheme") private var appTheme = HTheme.system.rawValue
+
+    @State private var showPaywall = false
 
     var body: some View {
         Form {
+            Section {
+                // Midnight is a Pro look — the third contextual paywall
+                // trigger (after the 4th clock and 3rd timer).
+                Toggle("Midnight theme", isOn: midnightBinding)
+            } header: {
+                Text("Appearance")
+            } footer: {
+                Text("A deep, warm dark look designed for night owls.")
+            }
+
             Section {
                 Toggle("Hourly chime", isOn: $chimeEnabled)
                 if chimeEnabled {
@@ -47,6 +62,24 @@ struct SettingsScreen: View {
             refreshChime()
         }
         .task { refreshChime() }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(feature: .midnightTheme)
+        }
+    }
+
+    /// Routes the toggle through the Pro gate: free users see the paywall
+    /// instead of the theme flipping.
+    private var midnightBinding: Binding<Bool> {
+        Binding(
+            get: { appTheme == HTheme.midnight.rawValue },
+            set: { wantsMidnight in
+                if wantsMidnight && !pro.isUnlocked(.midnightTheme) {
+                    showPaywall = true
+                } else {
+                    appTheme = (wantsMidnight ? HTheme.midnight : HTheme.system).rawValue
+                }
+            }
+        )
     }
 
     private func refreshChime() {

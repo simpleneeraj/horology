@@ -20,6 +20,8 @@ struct HorologyMacApp: App {
         self._focus = State(initialValue: FocusStore(modelContext: container.mainContext))
     }
 
+    @AppStorage("appTheme") private var appTheme = HTheme.system.rawValue
+
     var body: some Scene {
         WindowGroup {
             NavigationStack {
@@ -27,6 +29,8 @@ struct HorologyMacApp: App {
             }
             .environment(pro)
             .environment(focus)
+            .hTheme(HTheme(rawValue: appTheme) ?? .system)
+            .preferredColorScheme(appTheme == HTheme.midnight.rawValue ? .dark : nil)
         }
         .modelContainer(container)
     }

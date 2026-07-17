@@ -36,9 +36,19 @@ struct HorologyApp: App {
 }
 
 /// The iPhone's top-level navigation: one tab per pillar of the app.
-/// Focus / Today / More fill in over the next checkpoints.
 struct RootTabView: View {
+    @AppStorage("appTheme") private var appTheme = HTheme.system.rawValue
+
+    /// Midnight is a Pro *look*: dark scheme plus the warm palette swap.
+    private var theme: HTheme { HTheme(rawValue: appTheme) ?? .system }
+
     var body: some View {
+        themedTabs
+            .hTheme(theme)
+            .preferredColorScheme(theme == .midnight ? .dark : nil)
+    }
+
+    private var themedTabs: some View {
         TabView {
             Tab("Clocks", systemImage: "globe") {
                 NavigationStack { WorldClockScreen() }

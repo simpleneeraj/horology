@@ -52,7 +52,7 @@ struct TimersScreen: View {
         }
         .sheet(isPresented: $showAdd) { AddTimerSheet() }
         .sheet(isPresented: $showPaywall) {
-            PaywallPlaceholderView(feature: .unlimitedClocks)
+            PaywallView(feature: .unlimitedTimers)
         }
     }
 

@@ -49,8 +49,7 @@ struct WorldClockScreen: View {
         }
         .sheet(isPresented: $showAddCity) { AddCityView() }
         .sheet(isPresented: $showPaywall) {
-            // Checkpoint 11 swaps this stub for the real paywall.
-            PaywallPlaceholderView(feature: .unlimitedClocks)
+            PaywallView(feature: .unlimitedClocks)
         }
         .task {
             if database == nil {
@@ -113,27 +112,5 @@ struct WorldClockScreen: View {
 
     private func remove(_ model: ClockCityModel) {
         modelContext.delete(model)
-    }
-}
-
-/// Temporary stand-in until StoreKit lands in Checkpoint 11.
-struct PaywallPlaceholderView: View {
-    @Environment(\.hPalette) private var palette
-    @Environment(\.dismiss) private var dismiss
-    let feature: ProFeature
-
-    var body: some View {
-        VStack(spacing: Spacing.lg) {
-            HSectionHeader("Horology Pro")
-            HPaywallRow(
-                systemImage: "globe",
-                title: "Unlimited clocks",
-                subtitle: "Every city your day touches."
-            )
-            HButton("Coming Soon", kind: .secondary) { dismiss() }
-                .padding(.horizontal, Spacing.lg)
-        }
-        .padding(.vertical, Spacing.xxl)
-        .presentationDetents([.medium])
     }
 }
