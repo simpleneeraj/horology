@@ -11,14 +11,25 @@ import DesignSystem
 struct HorologyApp: App {
     /// The app-wide database. Created once, injected into the environment
     /// so every view can `@Query` and insert models.
-    private let container = ModelContainerFactory.makeShared()
+    private let container: ModelContainer
     /// The app-wide Pro entitlement state (StoreKit arrives in CP11).
     @State private var pro = ProStore()
+    /// The one focus-session brain shared by every screen and widget.
+    @State private var focus: FocusStore
+
+    init() {
+        let container = ModelContainerFactory.makeShared()
+        self.container = container
+        // `mainContext` is the UI-thread SwiftData context; the store uses
+        // it to append session history rows.
+        self._focus = State(initialValue: FocusStore(modelContext: container.mainContext))
+    }
 
     var body: some Scene {
         WindowGroup {
             RootTabView()
                 .environment(pro)
+                .environment(focus)
         }
         .modelContainer(container)
     }
@@ -33,7 +44,7 @@ struct RootTabView: View {
                 NavigationStack { WorldClockScreen() }
             }
             Tab("Focus", systemImage: "timer") {
-                NavigationStack { DesignGalleryView() } // placeholder until CP8
+                NavigationStack { FocusScreen() }
             }
             Tab("Today", systemImage: "chart.bar.doc.horizontal") {
                 NavigationStack { EmptyView() } // Day Ring arrives in Phase 3

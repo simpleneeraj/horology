@@ -15,6 +15,7 @@ enum ModelContainerFactory {
     /// Every @Model type the app persists. Add new models HERE.
     private static let schema = Schema([
         ClockCityModel.self,
+        FocusSessionModel.self,
     ])
 
     /// The CloudKit switch. Hard-off in Phase 1 — see plan.

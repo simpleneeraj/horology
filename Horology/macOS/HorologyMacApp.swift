@@ -10,8 +10,15 @@ import DesignSystem
 /// controls — arrives in Checkpoint 14.
 @main
 struct HorologyMacApp: App {
-    private let container = ModelContainerFactory.makeShared()
+    private let container: ModelContainer
     @State private var pro = ProStore()
+    @State private var focus: FocusStore
+
+    init() {
+        let container = ModelContainerFactory.makeShared()
+        self.container = container
+        self._focus = State(initialValue: FocusStore(modelContext: container.mainContext))
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -19,6 +26,7 @@ struct HorologyMacApp: App {
                 WorldClockScreen()
             }
             .environment(pro)
+            .environment(focus)
         }
         .modelContainer(container)
     }
