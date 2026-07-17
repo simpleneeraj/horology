@@ -43,11 +43,37 @@ struct RootTabView: View {
             Tab("Clocks", systemImage: "globe") {
                 NavigationStack { WorldClockScreen() }
             }
+            Tab("Alarms", systemImage: "alarm") {
+                NavigationStack { AlarmsScreen() }
+            }
             Tab("Focus", systemImage: "timer") {
                 NavigationStack { FocusScreen() }
             }
+            Tab("Timers", systemImage: "gauge.with.needle") {
+                NavigationStack { TimersScreen().toolbar { stopwatchLink } }
+            }
             Tab("Today", systemImage: "flame") {
-                NavigationStack { StreaksScreen() }
+                NavigationStack { StreaksScreen().toolbar { settingsLink } }
+            }
+        }
+    }
+
+    private var stopwatchLink: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            NavigationLink {
+                StopwatchScreen()
+            } label: {
+                Label("Stopwatch", systemImage: "stopwatch")
+            }
+        }
+    }
+
+    private var settingsLink: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            NavigationLink {
+                SettingsScreen()
+            } label: {
+                Label("Settings", systemImage: "gearshape")
             }
         }
     }

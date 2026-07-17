@@ -16,6 +16,8 @@ enum ModelContainerFactory {
     private static let schema = Schema([
         ClockCityModel.self,
         FocusSessionModel.self,
+        NamedTimerModel.self,
+        AlarmModel.self,
     ])
 
     /// The CloudKit switch. Hard-off in Phase 1 — see plan.
