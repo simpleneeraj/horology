@@ -1,4 +1,8 @@
 import SwiftUI
+import DesignSystem
+import TimeKit
+import FocusKit
+import StreakKit
 
 /// A temporary home screen shown while the real features are being built.
 ///
@@ -14,6 +18,10 @@ struct PlaceholderHomeView: View {
                 .font(.largeTitle.weight(.semibold))
             Text("Your whole day, one clock.")
                 .foregroundStyle(.secondary)
+            // Proves the Core package modules are linked; removed in CP4.
+            Text("Core v\(DesignSystem.version).\(TimeKit.version)\(FocusKit.version)\(StreakKit.version)")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
         }
         .padding()
     }

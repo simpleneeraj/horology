@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CAFE00000000000000000015 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000011 /* DesignSystem */; };
+		CAFE00000000000000000016 /* TimeKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000012 /* TimeKit */; };
+		CAFE00000000000000000017 /* FocusKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000013 /* FocusKit */; };
+		CAFE00000000000000000018 /* StreakKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000014 /* StreakKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		CAFE00000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Shared.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
 		DD4872C33009B449001C5132 /* Horology.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Horology.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -29,6 +36,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CAFE00000000000000000015 /* DesignSystem in Frameworks */,
+				CAFE00000000000000000016 /* TimeKit in Frameworks */,
+				CAFE00000000000000000017 /* FocusKit in Frameworks */,
+				CAFE00000000000000000018 /* StreakKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -74,6 +85,10 @@
 			);
 			name = "Horology-macOS";
 			packageProductDependencies = (
+				CAFE00000000000000000011 /* DesignSystem */,
+				CAFE00000000000000000012 /* TimeKit */,
+				CAFE00000000000000000013 /* FocusKit */,
+				CAFE00000000000000000014 /* StreakKit */,
 			);
 			productName = Horology;
 			productReference = DD4872C33009B449001C5132 /* Horology.app */;
@@ -103,6 +118,9 @@
 			);
 			mainGroup = DD4872BA3009B449001C5132;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CAFE00000000000000000010 /* XCLocalSwiftPackageReference "Core" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DD4872C43009B449001C5132 /* Products */;
 			projectDirPath = "";
@@ -344,6 +362,32 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CAFE00000000000000000010 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CAFE00000000000000000011 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		CAFE00000000000000000012 /* TimeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TimeKit;
+		};
+		CAFE00000000000000000013 /* FocusKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FocusKit;
+		};
+		CAFE00000000000000000014 /* StreakKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreakKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DD4872BB3009B449001C5132 /* Project object */;
 }
