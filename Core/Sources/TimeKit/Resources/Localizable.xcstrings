@@ -1,7 +1,15 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-
+    "Same time" : {
+      "comment" : "Shown when a city shares the user's time zone"
+    },
+    "tomorrow" : {
+      "comment" : "Appended when the remote city is already on the next date"
+    },
+    "yesterday" : {
+      "comment" : "Appended when the remote city is still on the previous date"
+    }
   },
   "version" : "1.0"
 }

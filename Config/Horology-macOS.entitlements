@@ -2,19 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- The App Sandbox is mandatory for Mac App Store apps: the app can only
-	     touch its own container unless an entitlement below opens a door. -->
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<!-- Lets the sandboxed app read calendar events via EventKit
-	     (used for the "next meeting" line in the menu bar). -->
+	<key>com.apple.security.application-groups</key>
+	<array/>
 	<key>com.apple.security.personal-information.calendars</key>
 	<true/>
-	<!-- A shared container so the main app and its widgets can exchange
-	     small bits of data (current streak, pinned clocks). -->
-	<key>com.apple.security.application-groups</key>
-	<array>
-		<string>group.com.neeraj.horology</string>
-	</array>
 </dict>
 </plist>
