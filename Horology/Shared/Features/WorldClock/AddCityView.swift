@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 import DesignSystem
 import TimeKit
 
@@ -103,6 +104,8 @@ struct AddCityView: View {
             cachedName: city.name,
             cachedTimeZoneID: city.timeZoneID
         ))
+        // New pinned clock → the world-clock widget should know.
+        WidgetCenter.shared.reloadAllTimelines()
         dismiss()
     }
 }

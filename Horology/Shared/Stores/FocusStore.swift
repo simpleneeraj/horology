@@ -79,6 +79,9 @@ final class FocusStore {
             }
         }
         persist()
+        // Anything that changed the session probably changed what the
+        // widgets should show.
+        WidgetBridge.refresh(modelContext: modelContext, focus: self)
     }
 
     // MARK: Crash/quit recovery

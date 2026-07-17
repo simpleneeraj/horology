@@ -16,6 +16,7 @@
 		CAFE0000000000000000003B /* TimeKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000037 /* TimeKit */; };
 		CAFE0000000000000000003C /* FocusKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000038 /* FocusKit */; };
 		CAFE0000000000000000003D /* StreakKit in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000039 /* StreakKit */; };
+		CAFE00000000000000000042 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = CAFE00000000000000000041 /* DesignSystem */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,6 +66,11 @@
 			path = HorologyWidgets;
 			sourceTree = "<group>";
 		};
+		CAFE00000000000000000040 /* WidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Horology/WidgetShared;
+			sourceTree = "<group>";
+		};
 		DD4872C53009B449001C5132 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Horology/Shared;
@@ -88,6 +94,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CAFE00000000000000000042 /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +116,7 @@
 			isa = PBXGroup;
 			children = (
 				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000040 /* WidgetShared */,
 				CAFE00000000000000000022 /* iOS */,
 				CAFE00000000000000000002 /* macOS */,
 				CAFE00000000000000000023 /* HorologyWidgets */,
@@ -146,6 +154,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000040 /* WidgetShared */,
 				CAFE00000000000000000022 /* iOS */,
 			);
 			name = "Horology-iOS";
@@ -173,9 +182,11 @@
 			);
 			fileSystemSynchronizedGroups = (
 				CAFE00000000000000000023 /* HorologyWidgets */,
+				CAFE00000000000000000040 /* WidgetShared */,
 			);
 			name = HorologyWidgets;
 			packageProductDependencies = (
+				CAFE00000000000000000041 /* DesignSystem */,
 			);
 			productName = HorologyWidgets;
 			productReference = CAFE00000000000000000021 /* HorologyWidgets.appex */;
@@ -195,6 +206,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				DD4872C53009B449001C5132 /* Shared */,
+				CAFE00000000000000000040 /* WidgetShared */,
 				CAFE00000000000000000002 /* macOS */,
 			);
 			name = "Horology-macOS";
@@ -722,6 +734,10 @@
 		CAFE00000000000000000039 /* StreakKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = StreakKit;
+		};
+		CAFE00000000000000000041 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

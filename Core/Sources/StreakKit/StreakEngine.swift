@@ -161,7 +161,7 @@ public enum StreakEngine {
 
     // MARK: Calendar helpers (all zone-aware via the passed calendar)
 
-    static func dayKey(for date: Date, calendar: Calendar) -> DayKey {
+    public static func dayKey(for date: Date, calendar: Calendar) -> DayKey {
         let c = calendar.dateComponents([.year, .month, .day], from: date)
         return DayKey(year: c.year!, month: c.month!, day: c.day!)
     }
@@ -170,7 +170,7 @@ public enum StreakEngine {
         calendar.date(from: DateComponents(year: day.year, month: day.month, day: day.day))!
     }
 
-    static func previousDay(of day: DayKey, calendar: Calendar) -> DayKey {
+    public static func previousDay(of day: DayKey, calendar: Calendar) -> DayKey {
         let d = calendar.date(byAdding: .day, value: -1, to: date(of: day, calendar: calendar))!
         return dayKey(for: d, calendar: calendar)
     }
