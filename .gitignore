@@ -1,0 +1,19 @@
+# macOS noise
+.DS_Store
+
+# Xcode per-user state (window layouts, breakpoints, schemes you clicked around in).
+# Never commit these: they change constantly and differ per machine.
+xcuserdata/
+*.xcuserstate
+
+# Build products
+build/
+DerivedData/
+
+# Swift Package Manager local build artifacts
+.build/
+.swiftpm/
+
+# Personal signing configuration (Apple Developer team ID lives here, machine-local).
+# See Config/Shared.xcconfig — it optionally includes this file if present.
+Config/Local.xcconfig
