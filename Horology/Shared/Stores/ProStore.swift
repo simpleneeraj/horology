@@ -45,6 +45,14 @@ final class ProStore {
     /// The lifetime product, loaded for the paywall's one-time-purchase row.
     private(set) var lifetimeProduct: Product?
 
+    /// Local unlock override — the same seam a future license-key Mac build
+    /// would use. When `UserDefaults` key `devProUnlock` is true, Pro is on
+    /// regardless of StoreKit entitlements (used for local/dev unlocks).
+    static let overrideDefaultsKey = "devProUnlock"
+    private var overrideUnlock: Bool {
+        UserDefaults.standard.bool(forKey: Self.overrideDefaultsKey)
+    }
+
     private var updatesTask: Task<Void, Never>?
 
     init() {
@@ -93,7 +101,7 @@ final class ProStore {
                 pro = true
             }
         }
-        isPro = pro
+        isPro = pro || overrideUnlock
     }
 
     private func loadProducts() async {

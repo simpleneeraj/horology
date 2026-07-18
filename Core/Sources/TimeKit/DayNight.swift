@@ -29,18 +29,55 @@ public enum DayNight {
         }
     }
 
+    /// The point on Earth where the sun is directly overhead right now.
+    ///
+    /// Its latitude equals the sun's declination; its longitude is where the
+    /// sun crosses the meridian (derived from Greenwich sidereal time and the
+    /// sun's right ascension). Drives the day/night terminator on the world map.
+    /// Longitude is normalised to −180…180.
+    public static func subsolarPoint(at instant: Date) -> (latitude: Double, longitude: Double) {
+        let sun = solarPosition(at: instant)
+        // The subsolar longitude is where local sidereal time equals the sun's
+        // right ascension, i.e. longitude = RA − GMST (in degrees), wrapped.
+        let lon = normalizeLongitude(sun.rightAscensionDegrees - sun.gmstDegrees)
+        return (latitude: sun.declinationDegrees, longitude: lon)
+    }
+
+    /// Wrap any longitude into the −180…180 range used by the map projection.
+    static func normalizeLongitude(_ degrees: Double) -> Double {
+        var value = degrees.truncatingRemainder(dividingBy: 360)
+        if value < -180 { value += 360 }
+        if value > 180 { value -= 360 }
+        return value
+    }
+
     /// The sun's angle above the horizon, in degrees. Negative = below.
     static func solarElevation(latitude: Double, longitude: Double, at instant: Date) -> Double {
+        let sun = solarPosition(at: instant)
+        let declination = degToRad(sun.declinationDegrees)
+
+        // Local sidereal time tells us how far the sky has rotated overhead;
+        // the hour angle is how far past the local meridian the sun is.
+        let localSiderealDegrees = wrap360(sun.gmstDegrees + longitude)
+        let hourAngle = degToRad(wrap360(localSiderealDegrees - sun.rightAscensionDegrees))
+
+        let lat = degToRad(latitude)
+        let sinElevation = sin(lat) * sin(declination) + cos(lat) * cos(declination) * cos(hourAngle)
+        return radToDeg(asin(sinElevation))
+    }
+
+    /// The sun's position on the celestial sphere, plus Greenwich sidereal
+    /// time — the shared core of both the elevation and subsolar-point math.
+    struct SolarPosition {
+        var declinationDegrees: Double
+        var rightAscensionDegrees: Double
+        var gmstDegrees: Double
+    }
+
+    static func solarPosition(at instant: Date) -> SolarPosition {
         // Days since J2000.0 (the astronomy epoch: 2000-01-01 12:00 UTC).
         let julianDay = instant.timeIntervalSince1970 / 86_400 + 2_440_587.5
         let n = julianDay - 2_451_545.0
-
-        func degToRad(_ d: Double) -> Double { d * .pi / 180 }
-        func radToDeg(_ r: Double) -> Double { r * 180 / .pi }
-        func wrap360(_ d: Double) -> Double {
-            let w = d.truncatingRemainder(dividingBy: 360)
-            return w < 0 ? w + 360 : w
-        }
 
         // Mean solar longitude and mean anomaly (degrees).
         let meanLongitude = wrap360(280.460 + 0.985_647_4 * n)
@@ -61,15 +98,23 @@ public enum DayNight {
         )
         let declination = asin(sin(obliquity) * sin(eclipticLongitude))
 
-        // Sidereal time tells us how far the sky has rotated overhead.
+        // Sidereal time: how far Earth has rotated relative to the stars.
         let gmstHours = 18.697_374_558 + 24.065_709_824_419_08 * n
-        let localSiderealDegrees = wrap360(gmstHours.truncatingRemainder(dividingBy: 24) * 15 + longitude)
+        let gmstDegrees = wrap360(gmstHours.truncatingRemainder(dividingBy: 24) * 15)
 
-        // Hour angle: how far past the local meridian the sun is.
-        let hourAngle = degToRad(wrap360(localSiderealDegrees - radToDeg(rightAscension)))
+        return SolarPosition(
+            declinationDegrees: radToDeg(declination),
+            rightAscensionDegrees: wrap360(radToDeg(rightAscension)),
+            gmstDegrees: gmstDegrees
+        )
+    }
 
-        let lat = degToRad(latitude)
-        let sinElevation = sin(lat) * sin(declination) + cos(lat) * cos(declination) * cos(hourAngle)
-        return radToDeg(asin(sinElevation))
+    // MARK: - Angle helpers
+
+    static func degToRad(_ d: Double) -> Double { d * .pi / 180 }
+    static func radToDeg(_ r: Double) -> Double { r * 180 / .pi }
+    static func wrap360(_ d: Double) -> Double {
+        let w = d.truncatingRemainder(dividingBy: 360)
+        return w < 0 ? w + 360 : w
     }
 }

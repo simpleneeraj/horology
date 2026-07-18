@@ -14,36 +14,41 @@ struct OnboardingView: View {
 
     @State private var page = 0
 
+    private struct Page: Identifiable {
+        let id: Int
+        let symbol: String
+        let title: LocalizedStringKey
+        let message: LocalizedStringKey
+    }
+
+    private let pages: [Page] = [
+        Page(id: 0, symbol: "globe.asia.australia.fill",
+             title: "Your whole day, one clock",
+             message: "World clocks, focus sessions, and your meetings — together in one beautiful place."),
+        Page(id: 1, symbol: "person.2.fill",
+             title: "Keep every city in sight",
+             message: "Add the places your teammates, clients, and family live. Day and night tinting shows who's awake at a glance."),
+        Page(id: 2, symbol: "flame.fill",
+             title: "Build a focus streak",
+             message: "Finish one session a day and watch the heatmap fill up. Chimes and alarms arrive as notifications — allow them when asked."),
+    ]
+
     var body: some View {
         VStack(spacing: Spacing.xxl) {
-            TabView(selection: $page) {
-                pageView(
-                    symbol: "globe.asia.australia.fill",
-                    title: "Your whole day, one clock",
-                    message: "World clocks, focus sessions, and your meetings — together in one beautiful place."
-                )
-                .tag(0)
-
-                pageView(
-                    symbol: "person.2.fill",
-                    title: "Keep every city in sight",
-                    message: "Add the places your teammates, clients, and family live. Day and night tinting shows who's awake at a glance."
-                )
-                .tag(1)
-
-                pageView(
-                    symbol: "flame.fill",
-                    title: "Build a focus streak",
-                    message: "Finish one session a day and watch the heatmap fill up. Chimes and alarms arrive as notifications — allow them when asked."
-                )
-                .tag(2)
-            }
             #if os(iOS)
+            TabView(selection: $page) {
+                ForEach(pages) { pageView($0).tag($0.id) }
+            }
             .tabViewStyle(.page)
+            #else
+            pageView(pages[page])
+                .id(page)
+                .transition(.opacity)
+            pageDots
             #endif
 
             VStack(spacing: Spacing.sm) {
-                if page < 2 {
+                if page < pages.count - 1 {
                     HButton("Continue") {
                         withAnimation(Motion.smooth()) { page += 1 }
                     }
@@ -62,21 +67,30 @@ struct OnboardingView: View {
         .interactiveDismissDisabled()
     }
 
-    private func pageView(
-        symbol: String, title: LocalizedStringKey, message: LocalizedStringKey
-    ) -> some View {
+    private var pageDots: some View {
+        HStack(spacing: Spacing.sm) {
+            ForEach(pages) { item in
+                Circle()
+                    .fill(item.id == page ? palette.accent : palette.surfaceTertiary)
+                    .frame(width: Spacing.xs, height: Spacing.xs)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func pageView(_ page: Page) -> some View {
         VStack(spacing: Spacing.xl) {
             Spacer()
-            Image(systemName: symbol)
-                .font(.system(.largeTitle))
+            Image(systemName: page.symbol)
+                .font(TypeScale.hero)
                 .imageScale(.large)
                 .foregroundStyle(palette.accent)
                 .accessibilityHidden(true)
-            Text(title)
+            Text(page.title)
                 .font(TypeScale.largeTitle)
                 .foregroundStyle(palette.textPrimary)
                 .multilineTextAlignment(.center)
-            Text(message)
+            Text(page.message)
                 .font(TypeScale.body)
                 .foregroundStyle(palette.textSecondary)
                 .multilineTextAlignment(.center)

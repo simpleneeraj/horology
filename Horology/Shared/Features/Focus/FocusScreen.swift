@@ -23,6 +23,7 @@ struct FocusScreen: View {
                     idleState
                 }
             }
+            .frame(maxWidth: 480)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(Spacing.lg)
             .onChange(of: context.date) { _, newNow in
@@ -114,7 +115,7 @@ struct FocusScreen: View {
                     HButton("Pause", systemImage: "pause.fill", kind: .secondary) { store.pause() }
                 }
                 HStack(spacing: Spacing.md) {
-                    HButton("Skip", kind: .quiet) { store.skip() }
+                    HButton("Skip", kind: .secondary) { store.skip() }
                     HButton("Stop", kind: .destructive) { store.stop() }
                 }
             }

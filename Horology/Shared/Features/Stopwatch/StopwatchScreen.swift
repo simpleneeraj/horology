@@ -28,20 +28,21 @@ struct StopwatchScreen: View {
                         HButton("Stop", kind: .destructive) { mutate { $0.pause(at: .now) } }
                             .keyboardShortcut(.space, modifiers: [])
                     } else {
+                        if watch.elapsed(at: context.date) > 0 {
+                            HButton("Reset", kind: .secondary) { mutate { $0.reset() } }
+                        }
                         HButton("Start", systemImage: "play.fill") {
                             mutate { $0.startOrResume(at: .now) }
                         }
                         .keyboardShortcut(.space, modifiers: [])
-                        if watch.elapsed(at: context.date) > 0 {
-                            HButton("Reset", kind: .quiet) { mutate { $0.reset() } }
-                        }
                     }
                 }
-                .padding(.horizontal, Spacing.lg)
 
                 lapList
                 Spacer()
             }
+            .frame(maxWidth: 480)
+            .frame(maxWidth: .infinity)
             .padding(Spacing.lg)
         }
         .background(palette.surfacePrimary)

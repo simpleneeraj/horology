@@ -38,7 +38,7 @@ public struct HEmptyState: View {
     public var body: some View {
         VStack(spacing: Spacing.lg) {
             Image(systemName: systemImage)
-                .font(.system(.largeTitle))
+                .font(TypeScale.hero)
                 .imageScale(.large)
                 .foregroundStyle(palette.textTertiary)
                 .accessibilityHidden(true) // decorative; the title says it all

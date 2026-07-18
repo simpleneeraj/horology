@@ -10,6 +10,9 @@ import SwiftUI
 ///     monospaced digits, so "11:11" is exactly as wide as "00:00" and the
 ///     text never jitters left-right as digits change.
 public enum TypeScale {
+    /// Hero display text — onboarding/paywall headlines and large empty-state
+    /// glyphs. Bigger than `largeTitle`, still fully Dynamic-Type driven.
+    public static let hero = Font.system(.largeTitle, design: .rounded).weight(.bold)
     /// Large screen titles ("Clocks").
     public static let largeTitle = Font.largeTitle.weight(.bold)
     /// Section-leading titles.

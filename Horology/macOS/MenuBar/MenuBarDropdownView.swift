@@ -11,6 +11,7 @@ import FocusKit
 /// window), then the next meeting, then pinned world clocks.
 struct MenuBarDropdownView: View {
     @Environment(\.hPalette) private var palette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(FocusStore.self) private var focus
     @Environment(MeetingStore.self) private var meetings
     @Environment(\.openWindow) private var openWindow
@@ -45,9 +46,13 @@ struct MenuBarDropdownView: View {
 
     private func header(now: Date) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
+            // Smoothly rolls each changing digit once a second (no jump), and
+            // stays still when the user has asked to reduce motion.
             Text(now, format: Date.FormatStyle(date: .none, time: .standard))
                 .font(TypeScale.timerDisplay)
                 .foregroundStyle(palette.textPrimary)
+                .contentTransition(.numericText())
+                .animation(reduceMotion ? nil : .default, value: now)
             Text(now, format: Date.FormatStyle(date: .complete, time: .none))
                 .font(TypeScale.subheadline)
                 .foregroundStyle(palette.textSecondary)
@@ -146,6 +151,7 @@ struct MenuBarDropdownView: View {
                     Text("Horology reads Calendar on this Mac only.")
                         .font(TypeScale.caption)
                         .foregroundStyle(palette.textTertiary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 HButton("Connect", kind: .secondary) {
@@ -185,13 +191,19 @@ struct MenuBarDropdownView: View {
 
     private var footer: some View {
         HStack {
-            Button("Open Horology") {
+            Button("Open Horology", systemImage: "macwindow") {
+                // Restore the Dock icon / regular presentation before showing
+                // the window (the app may be running as a menu-bar accessory).
+                (NSApp.delegate as? AppDelegate)?.showMainWindow()
                 openWindow(id: "main")
-                NSApp.activate()
             }
             Spacer()
-            Button("Quit") { NSApp.terminate(nil) }
+            Button("Quit", systemImage: "power", role: .destructive) {
+                NSApp.terminate(nil)
+            }
         }
+        .buttonStyle(.glass)
+        .controlSize(.small)
         .font(TypeScale.footnote)
     }
 

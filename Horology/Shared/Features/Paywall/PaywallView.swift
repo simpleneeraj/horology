@@ -70,7 +70,7 @@ struct PaywallView: View {
     private var header: some View {
         VStack(spacing: Spacing.sm) {
             Image(systemName: "clock.badge.checkmark")
-                .font(.system(.largeTitle))
+                .font(TypeScale.hero)
                 .foregroundStyle(palette.accent)
                 .accessibilityHidden(true)
             Text(headline)

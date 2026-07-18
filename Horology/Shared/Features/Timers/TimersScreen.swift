@@ -199,23 +199,33 @@ private struct AddTimerSheet: View {
     @State private var name = ""
     @State private var minutes = 4
 
+    private let presets: [(name: String, minutes: Int)] = [
+        ("Chai", 4), ("Eggs", 7), ("Rice", 12), ("Nap", 20),
+    ]
+
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Name (optional)", text: $name)
-                Stepper(value: $minutes, in: 1...240) {
-                    Text("\(minutes) min")
-                        .tickingDigits()
+                Section("Timer") {
+                    TextField("Name (optional)", text: $name)
+                    Stepper(value: $minutes, in: 1...240) {
+                        Text("\(minutes) min")
+                            .tickingDigits()
+                    }
                 }
                 Section("Presets") {
-                    ForEach([("Chai", 4), ("Eggs", 7), ("Rice", 12), ("Nap", 20)], id: \.0) { preset in
-                        Button("\(preset.0) · \(preset.1):00") {
-                            name = preset.0
-                            minutes = preset.1
+                    HStack(spacing: Spacing.sm) {
+                        ForEach(presets, id: \.name) { preset in
+                            HTag("\(preset.name) · \(preset.minutes):00",
+                                 isSelected: name == preset.name && minutes == preset.minutes) {
+                                name = preset.name
+                                minutes = preset.minutes
+                            }
                         }
                     }
                 }
             }
+            .formStyle(.grouped)
             .navigationTitle(Text("New Timer"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -226,6 +236,9 @@ private struct AddTimerSheet: View {
                 }
             }
         }
+        #if os(macOS)
+        .frame(minWidth: 440, minHeight: 420)
+        #endif
     }
 
     private func add() {

@@ -1,5 +1,8 @@
 import SwiftUI
 import DesignSystem
+#if os(macOS)
+import ServiceManagement
+#endif
 
 /// Settings: hourly chime, appearance, and the About credits.
 struct SettingsScreen: View {
@@ -15,6 +18,9 @@ struct SettingsScreen: View {
     @AppStorage("appTheme") private var appTheme = HTheme.system.rawValue
 
     @State private var showPaywall = false
+    #if os(macOS)
+    @State private var launchAtLogin = false
+    #endif
 
     var body: some View {
         Form {
@@ -27,6 +33,16 @@ struct SettingsScreen: View {
             } footer: {
                 Text("A deep, warm dark look designed for night owls.")
             }
+
+            #if os(macOS)
+            Section {
+                Toggle("Open at login", isOn: $launchAtLogin)
+            } header: {
+                Text("Menu Bar")
+            } footer: {
+                Text("Keep the Horology clock in your menu bar, ready every time you log in.")
+            }
+            #endif
 
             Section {
                 Toggle("Hourly chime", isOn: $chimeEnabled)
@@ -62,10 +78,29 @@ struct SettingsScreen: View {
             refreshChime()
         }
         .task { refreshChime() }
+        #if os(macOS)
+        .task { launchAtLogin = SMAppService.mainApp.status == .enabled }
+        .onChange(of: launchAtLogin) { _, enabled in applyLaunchAtLogin(enabled) }
+        #endif
         .sheet(isPresented: $showPaywall) {
             PaywallView(feature: .midnightTheme)
         }
     }
+
+    #if os(macOS)
+    private func applyLaunchAtLogin(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            // Re-sync the toggle to the real state if the OS refused.
+            launchAtLogin = SMAppService.mainApp.status == .enabled
+        }
+    }
+    #endif
 
     /// Routes the toggle through the Pro gate: free users see the paywall
     /// instead of the theme flipping.

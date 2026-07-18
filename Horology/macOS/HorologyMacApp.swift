@@ -10,6 +10,7 @@ import DesignSystem
 /// quitting the app entirely.
 @main
 struct HorologyMacApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     private let container: ModelContainer
     @State private var pro = ProStore()
     @State private var focus: FocusStore
@@ -44,6 +45,9 @@ struct HorologyMacApp: App {
                 }
         }
         .modelContainer(container)
+        .defaultSize(width: 900, height: 600)
+        .defaultPosition(.center)
+        .windowResizability(.contentMinSize)
 
         MenuBarExtra {
             MenuBarDropdownView()
